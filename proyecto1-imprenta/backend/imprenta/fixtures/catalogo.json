@@ -1,0 +1,291 @@
+[
+  {
+    "model": "imprenta.producto",
+    "pk": 1,
+    "fields": {
+      "clave": "TAR-001",
+      "nombre": "Tarjetas de presentación",
+      "categoria": "tarjetas",
+      "descripcion": "Tarjetas a color en couche grueso, salen 10 por hoja carta",
+      "tamano": "carta",
+      "tipo_papel": "couche",
+      "gramaje": 300,
+      "a_color": true,
+      "acabado": "corte",
+      "precio_unitario": "1.50",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 2,
+    "fields": {
+      "clave": "TAR-002",
+      "nombre": "Tarjetas laminadas mate",
+      "categoria": "tarjetas",
+      "descripcion": "Tarjetas con laminado mate por ambos lados",
+      "tamano": "carta",
+      "tipo_papel": "couche",
+      "gramaje": 300,
+      "a_color": true,
+      "acabado": "laminado",
+      "precio_unitario": "2.80",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 3,
+    "fields": {
+      "clave": "VOL-001",
+      "nombre": "Volantes a color",
+      "categoria": "volantes",
+      "descripcion": "Volante media carta en couche delgado",
+      "tamano": "media_carta",
+      "tipo_papel": "couche",
+      "gramaje": 130,
+      "a_color": true,
+      "acabado": "ninguno",
+      "precio_unitario": "0.90",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 4,
+    "fields": {
+      "clave": "VOL-002",
+      "nombre": "Volantes económicos",
+      "categoria": "volantes",
+      "descripcion": "Volante media carta en blanco y negro sobre bond",
+      "tamano": "media_carta",
+      "tipo_papel": "bond",
+      "gramaje": 75,
+      "a_color": false,
+      "acabado": "ninguno",
+      "precio_unitario": "0.35",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 5,
+    "fields": {
+      "clave": "COP-001",
+      "nombre": "Impresión carta blanco y negro",
+      "categoria": "impresión",
+      "descripcion": "Impresión o copia carta en bond",
+      "tamano": "carta",
+      "tipo_papel": "bond",
+      "gramaje": 75,
+      "a_color": false,
+      "acabado": "ninguno",
+      "precio_unitario": "0.50",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 6,
+    "fields": {
+      "clave": "COP-002",
+      "nombre": "Impresión carta a color",
+      "categoria": "impresión",
+      "descripcion": "Impresion carta a color en bond de 90 g",
+      "tamano": "carta",
+      "tipo_papel": "bond",
+      "gramaje": 90,
+      "a_color": true,
+      "acabado": "ninguno",
+      "precio_unitario": "3.00",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 7,
+    "fields": {
+      "clave": "DOC-001",
+      "nombre": "Impresión oficio blanco y negro",
+      "categoria": "impresión",
+      "descripcion": "Documentos tamaño oficio",
+      "tamano": "oficio",
+      "tipo_papel": "bond",
+      "gramaje": 75,
+      "a_color": false,
+      "acabado": "ninguno",
+      "precio_unitario": "0.60",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 8,
+    "fields": {
+      "clave": "ENG-001",
+      "nombre": "Engargolado de tesis",
+      "categoria": "engargolados",
+      "descripcion": "Impresión blanco y negro con engargolado y pastas",
+      "tamano": "carta",
+      "tipo_papel": "bond",
+      "gramaje": 90,
+      "a_color": false,
+      "acabado": "engargolado",
+      "precio_unitario": "1.20",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 9,
+    "fields": {
+      "clave": "ENG-002",
+      "nombre": "Manual engargolado a color",
+      "categoria": "engargolados",
+      "descripcion": "Manual a color en couche con engargolado",
+      "tamano": "carta",
+      "tipo_papel": "couche",
+      "gramaje": 130,
+      "a_color": true,
+      "acabado": "engargolado",
+      "precio_unitario": "4.50",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 10,
+    "fields": {
+      "clave": "FOL-001",
+      "nombre": "Tríptico",
+      "categoria": "folletos",
+      "descripcion": "Folleto carta a color doblado en tres",
+      "tamano": "carta",
+      "tipo_papel": "couche",
+      "gramaje": 150,
+      "a_color": true,
+      "acabado": "corte",
+      "precio_unitario": "3.50",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 11,
+    "fields": {
+      "clave": "ETI-001",
+      "nombre": "Etiquetas adhesivas",
+      "categoria": "etiquetas",
+      "descripcion": "Hoja de etiquetas adhesivas a color con corte",
+      "tamano": "carta",
+      "tipo_papel": "adhesivo",
+      "gramaje": 80,
+      "a_color": true,
+      "acabado": "corte",
+      "precio_unitario": "6.00",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 12,
+    "fields": {
+      "clave": "INV-001",
+      "nombre": "Invitaciones en opalina",
+      "categoria": "invitaciones",
+      "descripcion": "Invitacion media carta en opalina",
+      "tamano": "media_carta",
+      "tipo_papel": "opalina",
+      "gramaje": 225,
+      "a_color": true,
+      "acabado": "corte",
+      "precio_unitario": "5.50",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 13,
+    "fields": {
+      "clave": "CAR-001",
+      "nombre": "Cartel tabloide",
+      "categoria": "carteles",
+      "descripcion": "Cartel tabloide a color",
+      "tamano": "tabloide",
+      "tipo_papel": "couche",
+      "gramaje": 150,
+      "a_color": true,
+      "acabado": "ninguno",
+      "precio_unitario": "18.00",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 14,
+    "fields": {
+      "clave": "REV-001",
+      "nombre": "Revista grapada",
+      "categoria": "folletos",
+      "descripcion": "Revista tabloide doblada y grapada",
+      "tamano": "tabloide",
+      "tipo_papel": "couche",
+      "gramaje": 130,
+      "a_color": true,
+      "acabado": "grapado",
+      "precio_unitario": "12.00",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 15,
+    "fields": {
+      "clave": "POS-001",
+      "nombre": "Póster 60x90",
+      "categoria": "gran formato",
+      "descripcion": "Póster en papel couche impreso en plotter",
+      "tamano": "poster",
+      "tipo_papel": "couche",
+      "gramaje": 200,
+      "a_color": true,
+      "acabado": "ninguno",
+      "precio_unitario": "120.00",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 16,
+    "fields": {
+      "clave": "POS-002",
+      "nombre": "Póster en vinil",
+      "categoria": "gran formato",
+      "descripcion": "Vinil adhesivo para vidrios o paredes",
+      "tamano": "poster",
+      "tipo_papel": "vinil",
+      "gramaje": 150,
+      "a_color": true,
+      "acabado": "ninguno",
+      "precio_unitario": "180.00",
+      "activo": true
+    }
+  },
+  {
+    "model": "imprenta.producto",
+    "pk": 17,
+    "fields": {
+      "clave": "LON-001",
+      "nombre": "Lona impresa",
+      "categoria": "gran formato",
+      "descripcion": "Lona de 1 x 2 m con ojillos",
+      "tamano": "lona",
+      "tipo_papel": "lona",
+      "gramaje": 440,
+      "a_color": true,
+      "acabado": "ninguno",
+      "precio_unitario": "350.00",
+      "activo": true
+    }
+  }
+]
