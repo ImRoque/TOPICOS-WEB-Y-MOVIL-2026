@@ -7,7 +7,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 
 from .colas import COLAS, crear_cola
 from .models import Pedido, Producto
-from .recomendador import CAMPOS_NUMERICOS, CAMPOS_TEXTO, obtener_recomendador
+from .recomendador import CAMPOS_NUMERICOS, CAMPOS_TEXTO, NO_VIABLE, obtener_recomendador
 
 OPCIONES_TEXTO = {
     "tamano": ["carta", "media_carta", "oficio", "tabloide", "poster", "lona"],
@@ -29,6 +29,15 @@ def leer_json(request):
         return None, respuesta({"error": "el cuerpo debe ser JSON"}, 400)
 
 
+# rangos que acepta el formulario (la app usa los mismos)
+RANGOS = {
+    "tiraje": (1, 100000),
+    "paginas": (1, 1000),
+    "horas_entrega": (1, 720),  # hasta 30 dias
+    "gramaje": (40, 400),
+}
+
+
 def leer_trabajo(datos):
     """Valida los campos que necesita el modelo. Regresa (trabajo, error)."""
     faltan = [c for c in CAMPOS_NUMERICOS + CAMPOS_TEXTO if c not in datos]
@@ -45,8 +54,10 @@ def leer_trabajo(datos):
             return None, respuesta({"error": f"el campo {campo} debe ser 0 o 1"}, 400)
         if campo == "carga_taller" and not 0 <= valor <= 100:
             return None, respuesta({"error": "carga_taller va de 0 a 100"}, 400)
-        if campo not in CAMPOS_SI_NO and campo != "carga_taller" and valor < 1:
-            return None, respuesta({"error": f"el campo {campo} debe ser mayor a 0"}, 400)
+        if campo in RANGOS:
+            minimo, maximo = RANGOS[campo]
+            if not minimo <= valor <= maximo:
+                return None, respuesta({"error": f"el campo {campo} va de {minimo} a {maximo}"}, 400)
         trabajo[campo] = valor
 
     for campo in CAMPOS_TEXTO:
@@ -68,7 +79,8 @@ def resultado_como_dict(sugerencia, trabajo):
         "corregido": sugerencia.corregido,
         "motivo": sugerencia.motivo,
         "ranking": sugerencia.ranking,
-        "plan": crear_cola(sugerencia.cola).planear(trabajo),
+        "plan": None if sugerencia.cola == NO_VIABLE else crear_cola(sugerencia.cola).planear(trabajo),
+        "viable": sugerencia.cola != NO_VIABLE,
     }
 
 
@@ -125,6 +137,9 @@ def pedidos(request):
             consulta = consulta.filter(
                 Q(folio__icontains=texto) | Q(cliente__icontains=texto) | Q(producto__nombre__icontains=texto)
             )
+        cola = request.GET.get("cola", "").strip()
+        if cola:
+            consulta = consulta.filter(cola=cola)
         return respuesta([p.como_dict() for p in consulta[:50]])
 
     datos, error = leer_json(request)
@@ -134,6 +149,8 @@ def pedidos(request):
     cliente = str(datos.get("cliente", "")).strip()
     if not cliente:
         return respuesta({"error": "falta el nombre del cliente"}, 400)
+    if len(cliente) > 60:
+        return respuesta({"error": "el nombre del cliente es muy largo (maximo 60 letras)"}, 400)
 
     producto = None
     if datos.get("producto_id"):
@@ -147,6 +164,11 @@ def pedidos(request):
 
     # la recomendacion se vuelve a calcular aqui, no se confia en lo que mande el cliente
     sugerencia = obtener_recomendador().sugerir(trabajo)
+    if sugerencia.cola == NO_VIABLE:
+        return respuesta({
+            "error": "el trabajo no es viable, ninguna cola puede hacerlo; no se registro el pedido",
+            "motivo": sugerencia.motivo,
+        }, 422)
     pedido = Pedido.objects.create(
         cliente=cliente,
         producto=producto,

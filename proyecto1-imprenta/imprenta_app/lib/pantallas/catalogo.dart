@@ -43,18 +43,15 @@ class _CatalogoVistaState extends State<CatalogoVista> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Catálogo', style: estiloTitulo(20)),
-        const SizedBox(height: 10),
         TextField(
           controller: _busqueda,
           textInputAction: TextInputAction.search,
           onSubmitted: (_) => _buscar(),
-          decoration: InputDecoration(
-            hintText: 'Buscar producto',
-            prefixIcon: const Icon(Icons.search),
-            suffixIcon: IconButton(
+          decoration: decoracionBusqueda(
+            'Buscar en el catálogo',
+            limpiar: IconButton(
               tooltip: 'Limpiar',
-              icon: const Icon(Icons.clear),
+              icon: const Icon(Icons.close, size: 20),
               onPressed: () {
                 _busqueda.clear();
                 _buscar();
@@ -62,7 +59,7 @@ class _CatalogoVistaState extends State<CatalogoVista> {
             ),
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 18),
         FutureBuilder<List<Producto>>(
           future: _productos,
           builder: (context, snap) {
@@ -92,22 +89,22 @@ class _CatalogoVistaState extends State<CatalogoVista> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Wrap(
-          spacing: 6,
-          runSpacing: 6,
+          spacing: 8,
+          runSpacing: 8,
           children: [
             _filtro('Todos', null),
             for (final c in categorias) _filtro(c, c),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 22),
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: 220,
-            mainAxisExtent: 230,
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
+            maxCrossAxisExtent: 230,
+            mainAxisExtent: 250,
+            crossAxisSpacing: 20,
+            mainAxisSpacing: 22,
           ),
           itemCount: lista.length,
           itemBuilder: (context, i) => _TarjetaProducto(lista[i]),
@@ -117,15 +114,23 @@ class _CatalogoVistaState extends State<CatalogoVista> {
   }
 
   Widget _filtro(String texto, String? valor) {
+    final activo = _categoria == valor;
     return ChoiceChip(
       label: Text(texto),
-      selected: _categoria == valor,
+      selected: activo,
+      selectedColor: Colores.azul,
       onSelected: (_) => setState(() => _categoria = valor),
       showCheckmark: false,
+      labelStyle: TextStyle(
+        color: activo ? Colors.white : Colores.texto,
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+      ),
     );
   }
 }
 
+// Foto con esquinas redondeadas y el texto debajo, sin borde
 class _TarjetaProducto extends StatelessWidget {
   final Producto p;
 
@@ -133,38 +138,54 @@ class _TarjetaProducto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => PantallaProducto(id: p.id)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(height: 130, child: ImagenProducto(p.clave)),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(p.nombre,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontWeight: FontWeight.w600)),
-                    const Spacer(),
-                    Text(
-                        '${p.categoria} · \$${p.precioUnitario.toStringAsFixed(2)}',
-                        style: const TextStyle(
-                            color: Colores.textoSuave, fontSize: 13)),
-                  ],
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => PantallaProducto(id: p.id)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: SizedBox(
+              height: 160,
+              width: double.infinity,
+              child: ImagenProducto(p.clave),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            p.nombre,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 2),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  p.categoria,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colores.textoSuave,
+                    fontSize: 13,
+                  ),
                 ),
               ),
-            ),
-          ],
-        ),
+              Text(
+                '\$${p.precioUnitario.toStringAsFixed(2)}',
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

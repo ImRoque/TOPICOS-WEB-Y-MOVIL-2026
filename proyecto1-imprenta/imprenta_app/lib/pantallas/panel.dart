@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../api.dart';
-import '../config.dart';
 import '../modelos.dart';
 import '../tema.dart';
 import 'catalogo.dart';
+import 'chat.dart';
 import 'comunes.dart';
 import 'formulario.dart';
 import 'pedidos.dart';
@@ -45,112 +45,184 @@ class _PantallaPanelState extends State<PantallaPanel> {
 
   @override
   Widget build(BuildContext context) {
-    final lateral = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+          children: [
+            Contenido(
+              anchoMaximo: 1260,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _banda(),
+                  const SizedBox(height: 28),
+                  LayoutBuilder(
+                    builder: (context, c) {
+                      if (c.maxWidth < 850) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _historial(),
+                            const SizedBox(height: 32),
+                            const CatalogoVista(),
+                          ],
+                        );
+                      }
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Expanded(child: CatalogoVista()),
+                          const SizedBox(width: 40),
+                          SizedBox(width: 340, child: _historial()),
+                        ],
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Parte de arriba: logo y los dos botones principales
+  Widget _banda() {
+    final botones = Wrap(
+      spacing: 12,
+      runSpacing: 10,
       children: [
-        _historial(),
-        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: () => _abrir(const PantallaChat()),
+          style: OutlinedButton.styleFrom(
+            backgroundColor: Colors.white,
+            foregroundColor: Colores.azulOscuro,
+            side: BorderSide.none,
+          ),
+          icon: const Icon(Icons.chat_bubble_outline, size: 18),
+          label: const Text('Preguntar al asistente'),
+        ),
         FilledButton.icon(
           onPressed: () => _abrir(const PantallaFormulario()),
-          icon: const Icon(Icons.add),
+          icon: const Icon(Icons.add, size: 20),
           label: const Text('Nuevo trabajo'),
         ),
       ],
     );
 
-    return Scaffold(
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Contenido(
-            anchoMaximo: 1250,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 20),
-                  child: Logo(),
-                ),
-                LayoutBuilder(builder: (context, c) {
-                  if (c.maxWidth < 850) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        lateral,
-                        const SizedBox(height: 24),
-                        const CatalogoVista(),
-                      ],
-                    );
-                  }
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Expanded(child: CatalogoVista()),
-                      const SizedBox(width: 20),
-                      SizedBox(width: 330, child: lateral),
-                    ],
-                  );
-                }),
-              ],
-            ),
-          ),
-        ],
-      ),
+    return LayoutBuilder(
+      builder: (context, c) {
+        if (c.maxWidth < 700) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [const Logo(), const SizedBox(height: 16), botones],
+          );
+        }
+        return Row(children: [const Logo(tam: 52), const Spacer(), botones]);
+      },
     );
   }
 
+  // Tarjeta blanca con los ultimos pedidos
   Widget _historial() {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Expanded(child: Text('Últimos pedidos', style: estiloTitulo(18))),
-                IconButton(
-                    onPressed: _recargar,
-                    tooltip: 'Recargar',
-                    icon: const Icon(Icons.refresh, size: 20)),
-              ],
-            ),
-            FutureBuilder<List<Pedido>>(
-              future: _pedidos,
-              builder: (context, snap) {
-                if (snap.connectionState != ConnectionState.done) {
-                  return const Cargando();
-                }
-                if (snap.hasError) {
-                  return MensajeError(snap.error!, reintentar: _recargar);
-                }
-                final pedidos = snap.data!;
-                if (pedidos.isEmpty) {
-                  return const MensajeVacio('No hay pedidos');
-                }
-                return Column(
-                  children: [
-                    for (final p in pedidos.take(6))
-                      ListTile(
-                        dense: true,
-                        contentPadding: EdgeInsets.zero,
-                        title: Text('${p.folio}  ${p.cliente}'),
-                        subtitle: Text(fechaCorta(p.creado)),
-                        trailing: Text(nombreCola(p.cola)),
-                        onTap: () =>
-                            _abrir(PantallaDetallePedido(folio: p.folio)),
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 14, 12, 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(28),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const Expanded(
+                child: Text(
+                  'Últimos pedidos',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: Colores.texto,
+                  ),
+                ),
+              ),
+              IconButton(
+                onPressed: _recargar,
+                tooltip: 'Recargar',
+                icon: const Icon(Icons.refresh, size: 20),
+              ),
+            ],
+          ),
+          FutureBuilder<List<Pedido>>(
+            future: _pedidos,
+            builder: (context, snap) {
+              if (snap.connectionState != ConnectionState.done) {
+                return const Cargando();
+              }
+              if (snap.hasError) {
+                return MensajeError(snap.error!, reintentar: _recargar);
+              }
+              final pedidos = snap.data!;
+              if (pedidos.isEmpty) {
+                return const MensajeVacio('No hay pedidos');
+              }
+              return Column(
+                children: [
+                  for (final p in pedidos.take(6))
+                    InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () =>
+                          _abrir(PantallaDetallePedido(folio: p.folio)),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 9,
+                          horizontal: 0,
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    p.cliente,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  Text(
+                                    '${p.folio} · ${fechaCorta(p.creado)}',
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: Colores.textoSuave,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            ChipCola(p.cola),
+                          ],
+                        ),
                       ),
-                  ],
-                );
-              },
-            ),
-            const SizedBox(height: 6),
-            OutlinedButton(
+                    ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 4),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
               onPressed: () => _abrir(const PantallaPedidos()),
               child: const Text('Ver todos los pedidos'),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

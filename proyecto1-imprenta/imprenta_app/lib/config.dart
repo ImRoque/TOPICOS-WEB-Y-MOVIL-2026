@@ -7,7 +7,14 @@ const apiBase = String.fromEnvironment(
 );
 
 // Opciones que acepta el backend para los campos de texto
-const tamanos = ['carta', 'media_carta', 'oficio', 'tabloide', 'poster', 'lona'];
+const tamanos = [
+  'carta',
+  'media_carta',
+  'oficio',
+  'tabloide',
+  'poster',
+  'lona',
+];
 const papeles = ['bond', 'couche', 'opalina', 'adhesivo', 'vinil', 'lona'];
 const acabados = ['ninguno', 'corte', 'grapado', 'engargolado', 'laminado'];
 
@@ -16,6 +23,7 @@ const nombresCola = {
   'normal': 'Normal',
   'programada': 'Programada',
   'gran_formato': 'Gran formato',
+  'no_viable': 'No viable',
 };
 
 String nombreCola(String cola) => nombresCola[cola] ?? cola;

@@ -11,7 +11,9 @@ LIMITES = {
     "express": {"impresiones_max": 500, "carga_max": 85},
     # en normal se cuenta 1 hora de espera en la fila mas lo que tarda la Digital 2
     "normal": {"hojas_por_hora": 1500, "horas_espera": 1},
-    "programada": {"horas_entrega_min": 24},
+    # la Offset saca 4000 hojas por hora; ademas el cliente debe dar al menos 24 horas
+    "gran_formato": {"hojas_por_hora": 8},
+    "programada": {"horas_entrega_min": 24, "hojas_por_hora": 4000},
 }
 
 
@@ -29,6 +31,10 @@ def revisar(cola, trabajo):
     if cola == "gran_formato":
         if not es_gran_formato(trabajo):
             return "el plotter solo se usa para poster, lona o vinil"
+        # el plotter es lento: 8 piezas por hora
+        horas = contar_impresiones(trabajo) / LIMITES["gran_formato"]["hojas_por_hora"]
+        if horas > trabajo["horas_entrega"]:
+            return f"en el plotter tardaria unas {horas:.1f} horas y se entrega en {trabajo['horas_entrega']}"
         return None
 
     if es_gran_formato(trabajo):
@@ -52,6 +58,9 @@ def revisar(cola, trabajo):
 
     if trabajo["horas_entrega"] < limite["horas_entrega_min"]:
         return f"programada necesita al menos {limite['horas_entrega_min']} horas para entregar"
+    horas_trabajo = impresiones / limite["hojas_por_hora"]
+    if horas_trabajo > trabajo["horas_entrega"]:
+        return f"en la Offset tardaria unas {horas_trabajo:.1f} horas y se entrega en {trabajo['horas_entrega']}"
     return None
 
 

@@ -24,7 +24,7 @@ class ApiImprenta {
   final http.Client _cliente;
 
   ApiImprenta({this.base = apiBase, http.Client? cliente})
-      : _cliente = cliente ?? http.Client();
+    : _cliente = cliente ?? http.Client();
 
   static const _espera = Duration(seconds: 10);
 
@@ -65,13 +65,16 @@ class ApiImprenta {
       datos = jsonDecode(utf8.decode(respuesta.bodyBytes));
     } on FormatException {
       throw ApiException(
-          'El servidor no regreso JSON (codigo ${respuesta.statusCode})',
-          respuesta.statusCode);
+        'El servidor no regreso JSON (codigo ${respuesta.statusCode})',
+        respuesta.statusCode,
+      );
     }
     if (respuesta.statusCode >= 400) {
       final error = datos is Map ? datos['error'] : null;
       throw ApiException(
-          error ?? 'Error ${respuesta.statusCode}', respuesta.statusCode);
+        error ?? 'Error ${respuesta.statusCode}',
+        respuesta.statusCode,
+      );
     }
     return datos;
   }
@@ -88,11 +91,15 @@ class ApiImprenta {
 
   Future<Recomendacion> recomendar(Trabajo trabajo) async {
     return Recomendacion.fromJson(
-        await _post(_url('recomendar/'), trabajo.toJson()));
+      await _post(_url('recomendar/'), trabajo.toJson()),
+    );
   }
 
   Future<Pedido> registrarPedido(
-      String cliente, int? productoId, Trabajo trabajo) async {
+    String cliente,
+    int? productoId,
+    Trabajo trabajo,
+  ) async {
     final cuerpo = {
       'cliente': cliente,
       'producto_id': productoId,
@@ -104,15 +111,34 @@ class ApiImprenta {
   }
 
   // busca por parte del folio, del cliente o del producto
-  Future<List<Pedido>> pedidos({String busqueda = ''}) async {
-    final params = busqueda.isEmpty ? null : {'q': busqueda};
-    final datos = await _get(_url('pedidos/', params)) as List;
+  Future<List<Pedido>> pedidos({String busqueda = '', String? cola}) async {
+    final params = <String, String>{
+      if (busqueda.isNotEmpty) 'q': busqueda,
+      if (cola != null) 'cola': cola,
+    };
+    final datos =
+        await _get(_url('pedidos/', params.isEmpty ? null : params)) as List;
     return datos.map((p) => Pedido.fromJson(p)).toList();
+  }
+
+  // el asistente esta en otra app de Django: /asistente/ en lugar de /imprenta/
+  // folioContexto es el ultimo pedido del que se hablo, para poder preguntar
+  // "¿y por que?" sin volver a escribirlo
+  Future<RespuestaAsistente> preguntar(
+    String mensaje, {
+    String? folioContexto,
+  }) async {
+    final datos = await _post(Uri.parse('$base/asistente/'), {
+      'mensaje': mensaje,
+      if (folioContexto != null) 'folio_contexto': folioContexto,
+    });
+    return RespuestaAsistente.fromJson(datos);
   }
 
   Future<Pedido> pedidoPorFolio(String folio) async {
     return Pedido.fromJson(
-        await _get(_url('pedidos/${Uri.encodeComponent(folio.trim())}/')));
+      await _get(_url('pedidos/${Uri.encodeComponent(folio.trim())}/')),
+    );
   }
 }
 

@@ -83,18 +83,18 @@ class Trabajo {
   }
 
   Map<String, dynamic> toJson() => {
-        'tiraje': tiraje,
-        'paginas': paginas,
-        'doble_cara': dobleCara ? 1 : 0,
-        'a_color': aColor ? 1 : 0,
-        'gramaje': gramaje,
-        'horas_entrega': horasEntrega,
-        'carga_taller': cargaTaller,
-        'cliente_frecuente': clienteFrecuente ? 1 : 0,
-        'tamano': tamano,
-        'tipo_papel': tipoPapel,
-        'acabado': acabado,
-      };
+    'tiraje': tiraje,
+    'paginas': paginas,
+    'doble_cara': dobleCara ? 1 : 0,
+    'a_color': aColor ? 1 : 0,
+    'gramaje': gramaje,
+    'horas_entrega': horasEntrega,
+    'carga_taller': cargaTaller,
+    'cliente_frecuente': clienteFrecuente ? 1 : 0,
+    'tamano': tamano,
+    'tipo_papel': tipoPapel,
+    'acabado': acabado,
+  };
 }
 
 class OpcionRanking {
@@ -140,6 +140,9 @@ class Recomendacion {
   final List<OpcionRanking> ranking;
   final Plan? plan;
 
+  // cuando ninguna cola puede hacer el trabajo
+  bool get viable => cola != 'no_viable';
+
   Recomendacion({
     required this.cola,
     required this.colaModelo,
@@ -161,6 +164,49 @@ class Recomendacion {
           .map((r) => OpcionRanking.fromJson(r))
           .toList(),
       plan: json['plan'] != null ? Plan.fromJson(json['plan']) : null,
+    );
+  }
+}
+
+// Lo que contesta POST /asistente/
+class RespuestaAsistente {
+  final String intencion;
+  final double confianza;
+  final String respuesta;
+  final String? folio;
+  final Map<String, dynamic>? pedido;
+  final List<Producto> productos;
+  final List<Map<String, dynamic>> fuentes;
+  final String? accion;
+  final List<String> sugerencias;
+
+  RespuestaAsistente({
+    required this.intencion,
+    required this.confianza,
+    required this.respuesta,
+    this.folio,
+    this.pedido,
+    this.productos = const [],
+    this.fuentes = const [],
+    this.accion,
+    this.sugerencias = const [],
+  });
+
+  factory RespuestaAsistente.fromJson(Map<String, dynamic> json) {
+    return RespuestaAsistente(
+      intencion: json['intencion'],
+      confianza: (json['confianza'] as num).toDouble(),
+      respuesta: json['respuesta'],
+      folio: json['folio'],
+      pedido: json['pedido'],
+      productos: ((json['productos'] ?? []) as List)
+          .map((p) => Producto.fromJson(p))
+          .toList(),
+      fuentes: ((json['fuentes'] ?? []) as List)
+          .map((f) => Map<String, dynamic>.from(f))
+          .toList(),
+      accion: json['accion'],
+      sugerencias: List<String>.from(json['sugerencias'] ?? []),
     );
   }
 }
@@ -195,8 +241,9 @@ class Pedido {
       cola: json['cola'],
       estado: json['estado'],
       creado: DateTime.parse(json['creado']).toLocal(),
-      recomendacion:
-          json.containsKey('motivo') ? Recomendacion.fromJson(json) : null,
+      recomendacion: json.containsKey('motivo')
+          ? Recomendacion.fromJson(json)
+          : null,
       trabajo: json['trabajo'],
     );
   }

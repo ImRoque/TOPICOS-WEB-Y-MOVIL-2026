@@ -17,7 +17,8 @@ CAMPOS_NUMERICOS = [
 CAMPOS_TEXTO = ["tamano", "tipo_papel", "acabado"]
 CAMPOS = CAMPOS_NUMERICOS + CAMPOS_TEXTO
 
-COLA_POR_DEFECTO = "normal"
+# resultado cuando ninguna cola puede hacer el trabajo
+NO_VIABLE = "no_viable"
 
 
 @dataclass(frozen=True)
@@ -60,12 +61,12 @@ class RecomendadorArbol(RecomendadorIA):
 
         if elegida is None:
             return Sugerencia(
-                cola=COLA_POR_DEFECTO,
+                cola=NO_VIABLE,
                 cola_modelo=cola_modelo,
                 confianza=0.0,
                 corregido=True,
-                motivo="ninguna cola cumple las reglas con ese tiempo de entrega; "
-                       "se manda a normal y hay que avisar al cliente que no se alcanza",
+                motivo="ninguna cola puede hacer este trabajo con esos datos; "
+                       "hay que cambiar el tiempo de entrega o el trabajo",
                 ranking=ranking,
             )
 

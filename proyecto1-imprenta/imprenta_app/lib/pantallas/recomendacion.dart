@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../api.dart';
 import '../modelos.dart';
@@ -66,14 +67,23 @@ class _PantallaRecomendacionState extends State<PantallaRecomendacion> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Dato('Producto', widget.producto?.nombre ?? 'Trabajo libre'),
-          Dato('Trabajo',
-              '${t.tiraje} copias · ${t.paginas} pág. · ${t.dobleCara ? 'doble cara' : 'una cara'}'),
-          Dato('Papel', '${t.tamano.replaceAll('_', ' ')} · ${t.tipoPapel} ${t.gramaje} g'),
+          Dato(
+            'Trabajo',
+            '${t.tiraje} copias · ${t.paginas} pág. · ${t.dobleCara ? 'doble cara' : 'una cara'}',
+          ),
+          Dato(
+            'Papel',
+            '${t.tamano.replaceAll('_', ' ')} · ${t.tipoPapel} ${t.gramaje} g',
+          ),
           Dato('Entrega en', '${t.horasEntrega} horas'),
           const SizedBox(height: 16),
           TextField(
             controller: _cliente,
             onSubmitted: (_) => _confirmar(),
+            keyboardType: TextInputType.name,
+            textCapitalization: TextCapitalization.words,
+            textInputAction: TextInputAction.done,
+            inputFormatters: [LengthLimitingTextInputFormatter(60)],
             decoration: const InputDecoration(labelText: 'Nombre del cliente'),
           ),
           const SizedBox(height: 12),
@@ -82,6 +92,30 @@ class _PantallaRecomendacionState extends State<PantallaRecomendacion> {
             child: FilledButton(
               onPressed: _enviando ? null : _confirmar,
               child: Text(_enviando ? 'Guardando...' : 'Confirmar pedido'),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    // si ninguna cola puede hacer el trabajo no hay nada que confirmar
+    final noViable = Bloque(
+      titulo: 'Pedido no disponible',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            'Este trabajo no se puede realizar con esos datos, por eso no se '
+            'puede confirmar ni crear el pedido. Cambia el tiempo de entrega '
+            'o el tamaño del trabajo y vuelve a evaluarlo.',
+            style: TextStyle(height: 1.4),
+          ),
+          const SizedBox(height: 16),
+          Align(
+            alignment: Alignment.centerRight,
+            child: FilledButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cambiar datos'),
             ),
           ),
         ],
@@ -105,7 +139,7 @@ class _PantallaRecomendacionState extends State<PantallaRecomendacion> {
                       children: [
                         RankingColas(widget.resultado),
                         const SizedBox(height: 12),
-                        registro,
+                        widget.resultado.viable ? registro : noViable,
                       ],
                     ),
                   ),

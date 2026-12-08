@@ -54,23 +54,45 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
     }
   }
 
-  Widget _numero(String etiqueta, int inicial, void Function(int) guardar) {
+  // campo numerico: en celular abre el teclado de numeros, solo deja digitos
+  // y revisa el rango (el servidor revisa lo mismo)
+  Widget _numero(
+    String etiqueta,
+    int inicial,
+    void Function(int) guardar, {
+    required int minimo,
+    required int maximo,
+  }) {
     return TextFormField(
       initialValue: '$inicial',
       keyboardType: TextInputType.number,
-      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-      decoration: InputDecoration(labelText: etiqueta),
+      textInputAction: TextInputAction.next,
+      inputFormatters: [
+        FilteringTextInputFormatter.digitsOnly,
+        LengthLimitingTextInputFormatter('$maximo'.length),
+      ],
+      decoration: InputDecoration(
+        labelText: etiqueta,
+        helperText: 'De $minimo a $maximo',
+      ),
       validator: (v) {
         final n = int.tryParse(v ?? '');
-        if (n == null || n < 1) return 'Debe ser mayor a 0';
+        if (n == null) return 'Escribe un número';
+        if (n < minimo || n > maximo) {
+          return 'Debe estar entre $minimo y $maximo';
+        }
         return null;
       },
       onSaved: (v) => guardar(int.parse(v!)),
     );
   }
 
-  Widget _lista(String etiqueta, List<String> opciones, String inicial,
-      void Function(String) cambiar) {
+  Widget _lista(
+    String etiqueta,
+    List<String> opciones,
+    String inicial,
+    void Function(String) cambiar,
+  ) {
     return DropdownButtonFormField<String>(
       initialValue: inicial,
       decoration: InputDecoration(labelText: etiqueta),
@@ -84,15 +106,17 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
 
   // acomoda los campos en columnas segun el ancho
   Widget _rejilla(List<Widget> campos) {
-    return LayoutBuilder(builder: (context, c) {
-      final columnas = c.maxWidth > 600 ? 3 : (c.maxWidth > 400 ? 2 : 1);
-      final ancho = (c.maxWidth - 12 * (columnas - 1)) / columnas;
-      return Wrap(
-        spacing: 12,
-        runSpacing: 14,
-        children: [for (final w in campos) SizedBox(width: ancho, child: w)],
-      );
-    });
+    return LayoutBuilder(
+      builder: (context, c) {
+        final columnas = c.maxWidth > 600 ? 3 : (c.maxWidth > 400 ? 2 : 1);
+        final ancho = (c.maxWidth - 16 * (columnas - 1)) / columnas;
+        return Wrap(
+          spacing: 16,
+          runSpacing: 18,
+          children: [for (final w in campos) SizedBox(width: ancho, child: w)],
+        );
+      },
+    );
   }
 
   Widget _casilla(String titulo, bool valor, ValueChanged<bool> cambiar) {
@@ -125,34 +149,75 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
                     child: Card(
                       child: Padding(
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(28),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             _rejilla([
-                              _numero('Tiraje (copias)', t.tiraje,
-                                  (v) => t.tiraje = v),
-                              _numero('Páginas por copia', t.paginas,
-                                  (v) => t.paginas = v),
-                              _numero('Horas para la entrega', t.horasEntrega,
-                                  (v) => t.horasEntrega = v),
-                              _lista('Tamaño', tamanos, t.tamano,
-                                  (v) => t.tamano = v),
-                              _lista('Tipo de papel', papeles, t.tipoPapel,
-                                  (v) => t.tipoPapel = v),
-                              _numero('Gramaje (g)', t.gramaje,
-                                  (v) => t.gramaje = v),
-                              _lista('Acabado', acabados, t.acabado,
-                                  (v) => t.acabado = v),
+                              _numero(
+                                'Tiraje (copias)',
+                                t.tiraje,
+                                (v) => t.tiraje = v,
+                                minimo: 1,
+                                maximo: 100000,
+                              ),
+                              _numero(
+                                'Páginas por copia',
+                                t.paginas,
+                                (v) => t.paginas = v,
+                                minimo: 1,
+                                maximo: 1000,
+                              ),
+                              _numero(
+                                'Horas para la entrega',
+                                t.horasEntrega,
+                                (v) => t.horasEntrega = v,
+                                minimo: 1,
+                                maximo: 720,
+                              ),
+                              _lista(
+                                'Tamaño',
+                                tamanos,
+                                t.tamano,
+                                (v) => t.tamano = v,
+                              ),
+                              _lista(
+                                'Tipo de papel',
+                                papeles,
+                                t.tipoPapel,
+                                (v) => t.tipoPapel = v,
+                              ),
+                              _numero(
+                                'Gramaje (g)',
+                                t.gramaje,
+                                (v) => t.gramaje = v,
+                                minimo: 40,
+                                maximo: 400,
+                              ),
+                              _lista(
+                                'Acabado',
+                                acabados,
+                                t.acabado,
+                                (v) => t.acabado = v,
+                              ),
                             ]),
                             const SizedBox(height: 12),
                             _rejilla([
-                              _casilla('A color', t.aColor,
-                                  (v) => t.aColor = v),
-                              _casilla('Doble cara', t.dobleCara,
-                                  (v) => t.dobleCara = v),
-                              _casilla('Cliente frecuente', t.clienteFrecuente,
-                                  (v) => t.clienteFrecuente = v),
+                              _casilla(
+                                'A color',
+                                t.aColor,
+                                (v) => t.aColor = v,
+                              ),
+                              _casilla(
+                                'Doble cara',
+                                t.dobleCara,
+                                (v) => t.dobleCara = v,
+                              ),
+                              _casilla(
+                                'Cliente frecuente',
+                                t.clienteFrecuente,
+                                (v) => t.clienteFrecuente = v,
+                              ),
                             ]),
                             const SizedBox(height: 8),
                             Text('Carga del taller: ${t.cargaTaller}%'),
@@ -170,9 +235,11 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
                               alignment: Alignment.centerRight,
                               child: FilledButton(
                                 onPressed: _enviando ? null : _recomendar,
-                                child: Text(_enviando
-                                    ? 'Consultando...'
-                                    : 'Recomendar cola'),
+                                child: Text(
+                                  _enviando
+                                      ? 'Consultando...'
+                                      : 'Recomendar cola',
+                                ),
                               ),
                             ),
                           ],

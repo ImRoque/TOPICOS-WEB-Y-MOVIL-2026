@@ -1,0 +1,333 @@
+texto,intencion
+hola,saludo
+hola buenas tardes,saludo
+buenos dias,saludo
+buenas noches,saludo
+que tal,saludo
+hey,saludo
+hola que onda,saludo
+buen dia,saludo
+hola me pueden ayudar,saludo
+saludos,saludo
+holi,saludo
+buenas,saludo
+hola hay alguien,saludo
+que hubo,saludo
+hola necesito ayuda,saludo
+buenas tardes disculpe,saludo
+hola papeprint,saludo
+hola como estas,saludo
+buen dia joven,saludo
+hola una consulta,saludo
+donde esta mi pedido IMP-3F9A21,rastreo_folio
+como va mi pedido IMP-BABDBD,rastreo_folio
+ya esta listo mi trabajo IMP-0C7E55,rastreo_folio
+quiero saber el estado de mi pedido,rastreo_folio
+mi folio es IMP-A41B09 ya quedo,rastreo_folio
+estado del folio IMP-77D2E0,rastreo_folio
+ya puedo pasar por mi pedido IMP-5E1F3A,rastreo_folio
+cuando esta mi impresion IMP-9B0C44,rastreo_folio
+rastrear pedido IMP-2D8A10,rastreo_folio
+que paso con mi pedido,rastreo_folio
+seguimiento de mi orden IMP-6F3E21,rastreo_folio
+ya imprimieron mi trabajo,rastreo_folio
+consultar folio IMP-C0FFEE,rastreo_folio
+tengo el folio IMP-1A2B3C me dicen como va,rastreo_folio
+en que va mi pedido,rastreo_folio
+quiero ver mi pedido IMP-44AA90,rastreo_folio
+mi pedido ya esta terminado,rastreo_folio
+revisa mi folio por favor,rastreo_folio
+ya salio mi orden IMP-B7C8D9,rastreo_folio
+busca el pedido IMP-0099FF,rastreo_folio
+por que mi pedido IMP-3F9A21 quedo en normal,por_que_cola
+por que me salio express,por_que_cola
+por que me toco la cola programada,por_que_cola
+por que no me lo hacen en express,por_que_cola
+por que mi pedido IMP-BABDBD esta en programada,por_que_cola
+por que me pusieron en normal si lo pedi urgente,por_que_cola
+explicame por que salio esa cola,por_que_cola
+por que me cambiaron de cola,por_que_cola
+por que se corrigio mi pedido IMP-0C7E55,por_que_cola
+por que el sistema eligio gran formato,por_que_cola
+que significa que mi pedido fue corregido,por_que_cola
+por que no entro a express mi folio IMP-A41B09,por_que_cola
+por que me salio esa recomendacion,por_que_cola
+quien decidio la cola de mi pedido,por_que_cola
+por que tarda mas mi pedido IMP-77D2E0,por_que_cola
+por que no me dejaron la cola rapida,por_que_cola
+que regla se aplico a mi pedido,por_que_cola
+por que mi trabajo va a la offset,por_que_cola
+porque me salio normal y no express,por_que_cola
+por que me mandaron al plotter,por_que_cola
+tienen tarjetas de presentacion,buscar_producto
+venden lonas,buscar_producto
+cuanto cuestan los volantes,buscar_producto
+que productos tienen,buscar_producto
+hacen engargolados,buscar_producto
+quiero ver el catalogo,buscar_producto
+tienen etiquetas adhesivas,buscar_producto
+precio de las invitaciones,buscar_producto
+manejan posters,buscar_producto
+busco algo para imprimir mi tesis,buscar_producto
+tienen tripticos,buscar_producto
+cuanto sale la impresion a color,buscar_producto
+venden revistas grapadas,buscar_producto
+quiero un cartel tabloide,buscar_producto
+que tienen en gran formato,buscar_producto
+precio de copias blanco y negro,buscar_producto
+hacen vinil para vidrios,buscar_producto
+tienen tarjetas laminadas,buscar_producto
+muestrame productos de folletos,buscar_producto
+cuanto cuesta una lona,buscar_producto
+en que cola entraria mi trabajo,recomendar_cola
+necesito 500 volantes para hoy en que cola va,recomendar_cola
+cuanto tardarian 3000 copias,recomendar_cola
+me alcanza para express si son 200 tarjetas,recomendar_cola
+quiero saber si me lo pueden hacer urgente,recomendar_cola
+que cola me recomiendan para mi tesis,recomendar_cola
+si pido 1000 hojas a color para mañana que cola me toca,recomendar_cola
+me lo pueden hacer en una hora,recomendar_cola
+cual es la mejor cola para mi trabajo,recomendar_cola
+quiero cotizar un trabajo y saber la cola,recomendar_cola
+recomiendame una cola,recomendar_cola
+mi trabajo es de 50 tarjetas para hoy entra en express,recomendar_cola
+en cuanto tiempo me entregan 2000 volantes,recomendar_cola
+quiero registrar un nuevo trabajo,recomendar_cola
+para un poster que cola uso,recomendar_cola
+cuanto se tardan en imprimir mi pedido si lo hago ahorita,recomendar_cola
+puedo pedir algo para dentro de 3 horas,recomendar_cola
+necesito impresiones urgentes,recomendar_cola
+me conviene programada o normal,recomendar_cola
+quiero hacer un pedido nuevo,recomendar_cola
+a que hora abren,info_imprenta
+cual es el horario,info_imprenta
+abren los domingos,info_imprenta
+que formas de pago aceptan,info_imprenta
+aceptan tarjeta,info_imprenta
+hacen envios a domicilio,info_imprenta
+que tipos de papel manejan,info_imprenta
+que es el papel couche,info_imprenta
+que diferencia hay entre bond y couche,info_imprenta
+que acabados tienen,info_imprenta
+que es el engargolado,info_imprenta
+que es la cola express,info_imprenta
+como funcionan las colas de impresion,info_imprenta
+que es la cola programada,info_imprenta
+en que formato mando mi archivo,info_imprenta
+aceptan archivos en pdf,info_imprenta
+que resolucion necesita mi imagen,info_imprenta
+puedo cancelar mi pedido,info_imprenta
+hacen devoluciones,info_imprenta
+donde estan ubicados,info_imprenta
+piden anticipo,info_imprenta
+cuanto tiempo guardan mi pedido,info_imprenta
+que pasa si mi archivo viene mal,info_imprenta
+hacen factura,info_imprenta
+que es el gramaje,info_imprenta
+cual es el clima en marte,no_se
+receta de pastel,no_se
+quien gano el partido,no_se
+cuentame un chiste,no_se
+cual es la capital de francia,no_se
+como hago una tarea de fisica,no_se
+recomiendame una pelicula,no_se
+que hora es en japon,no_se
+como se programa en python,no_se
+venden celulares,no_se
+cuanto cuesta un boleto de avion,no_se
+quien es el presidente,no_se
+me ayudas con mi novia,no_se
+como cocino arroz,no_se
+que significa la vida,no_se
+cual es el mejor equipo de futbol,no_se
+traduce esto al ingles,no_se
+dame el numero de una pizzeria,no_se
+cuanto es 2 mas 2,no_se
+quiero comprar un carro,no_se
+hola buenas me atienden,saludo
+buenos días disculpe,saludo
+qué tal buenas tardes,saludo
+hola hola,saludo
+buenas noches joven,saludo
+hola quisiera preguntar algo,saludo
+muy buenos dias,saludo
+hola señorita,saludo
+buenas tardes papeprint,saludo
+hola que tal como le va,saludo
+mi pedido IMP-8E2D11 ya esta,rastreo_folio
+ya está mi impresión,rastreo_folio
+quiero saber si ya esta listo mi folio,rastreo_folio
+me dieron el folio IMP-4C4C4C como lo reviso,rastreo_folio
+estatus de mi pedido IMP-D00D12,rastreo_folio
+ya puedo recoger mi trabajo,rastreo_folio
+mi orden ya fue impresa,rastreo_folio
+info de mi pedido IMP-71A0B3,rastreo_folio
+como saber si mi pedido esta listo,rastreo_folio
+checa mi folio IMP-90E1F2,rastreo_folio
+por qué mi folio IMP-12AB34 quedó en programada,por_que_cola
+por que no salio express mi pedido,por_que_cola
+no entiendo por que me pusieron en esa cola,por_que_cola
+por que el modelo eligio normal,por_que_cola
+de donde salio la cola de mi pedido IMP-55EE66,por_que_cola
+explica la cola de mi folio,por_que_cola
+por que mi pedido fue ajustado por las reglas,por_que_cola
+por que no lo imprimen en la digital 1,por_que_cola
+mi pedido dice corregido que paso,por_que_cola
+por que me toco esperar mas,por_que_cola
+tienen algo para bodas,buscar_producto
+que me recomiendan para publicidad,buscar_producto
+busco tarjetas,buscar_producto
+tienen manuales,buscar_producto
+cuanto cuesta engargolar,buscar_producto
+tienen papel opalina,buscar_producto
+precio de impresion oficio,buscar_producto
+que hay para un negocio nuevo,buscar_producto
+quiero imprimir stickers,buscar_producto
+tienen volantes baratos,buscar_producto
+si mando 300 copias para mañana en que cola entra,recomendar_cola
+cuanto tiempo tarda mi trabajo,recomendar_cola
+pueden hacerlo express,recomendar_cola
+que cola le toca a una lona,recomendar_cola
+quiero saber la cola antes de pedir,recomendar_cola
+me urge para las 5 en que cola entro,recomendar_cola
+es mejor normal o express para 400 hojas,recomendar_cola
+quiero capturar un trabajo,recomendar_cola
+cuanto tardan 100 engargolados,recomendar_cola
+dime si alcanzan a imprimir hoy,recomendar_cola
+cuál es su horario de atención,info_imprenta
+trabajan los sábados,info_imprenta
+como pago mi pedido,info_imprenta
+tienen servicio a domicilio,info_imprenta
+qué papel es mejor para tarjetas,info_imprenta
+que es el laminado,info_imprenta
+que es gran formato,info_imprenta
+en que formato les mando el archivo,info_imprenta
+cuál es su política de cancelación,info_imprenta
+dónde se encuentran,info_imprenta
+que es la cola normal,info_imprenta
+dan factura,info_imprenta
+qué pasa si no recojo mi pedido,info_imprenta
+cuanto anticipo piden,info_imprenta
+que diferencia hay entre opalina y couche,info_imprenta
+quién ganó el mundial,no_se
+como se hace una pizza,no_se
+dime el clima de mañana,no_se
+quiero ver memes,no_se
+como arreglo mi computadora,no_se
+cuantos años tiene la tierra,no_se
+venden ropa,no_se
+recomiendame musica,no_se
+quien descubrio america,no_se
+ayudame con mi examen de calculo,no_se
+gracias,agradecimiento
+muchas gracias por la ayuda,agradecimiento
+gracias eso era todo,agradecimiento
+mil gracias,agradecimiento
+perfecto gracias,agradecimiento
+ok gracias,agradecimiento
+muy amable,agradecimiento
+excelente muchas gracias,agradecimiento
+listo gracias,agradecimiento
+genial gracias,agradecimiento
+te agradezco,agradecimiento
+sale gracias,agradecimiento
+super gracias,agradecimiento
+gracias por la informacion,agradecimiento
+ya me quedo claro gracias,agradecimiento
+adios,agradecimiento
+hasta luego,agradecimiento
+nos vemos,agradecimiento
+bye gracias,agradecimiento
+que tengan buen dia adios,agradecimiento
+va gracias,agradecimiento
+entendido,agradecimiento
+de acuerdo gracias,agradecimiento
+grax,agradecimiento
+ok va,agradecimiento
+eso es todo por ahora,agradecimiento
+muchisimas gracias joven,agradecimiento
+gracias nos vemos mañana,agradecimiento
+perfecto,agradecimiento
+que amable gracias,agradecimiento
+ola,saludo
+wenas tardes,saludo
+que onda,saludo
+oiga buenas,saludo
+disculpe buenas tardes,saludo
+como va el folio IMP-5A5A5A,rastreo_folio
+mi pedido ya casi esta,rastreo_folio
+ya esta lo que mande a hacer,rastreo_folio
+estado de mi encargo,rastreo_folio
+quiero saber de mi encargo,rastreo_folio
+cuando puedo ir por mis impresiones,rastreo_folio
+para cuando queda mi pedido,rastreo_folio
+y ya esta listo,rastreo_folio
+donde va mi pedio,rastreo_folio
+folio,rastreo_folio
+por que quedo asi,por_que_cola
+y por que,por_que_cola
+y por que no express,por_que_cola
+a que se debe la cola de mi pedido,por_que_cola
+cual fue la razon de que quedara en programada,por_que_cola
+porq me toco normal,por_que_cola
+razon de la cola del folio,por_que_cola
+por que no fue en la rapida,por_que_cola
+motivo de la correccion de mi pedido,por_que_cola
+que paso que no quedo en express,por_que_cola
+cual es el mas barato,buscar_producto
+tienen algo de menos de 5 pesos,buscar_producto
+que tarjetas manejan,buscar_producto
+precio de una tarjeta,buscar_producto
+tienen targetas de presentacion,buscar_producto
+que opciones de invitaciones hay,buscar_producto
+busco algo para una fiesta,buscar_producto
+precio del engargolado,buscar_producto
+que carteles tienen,buscar_producto
+necesito una lona cuanto vale,buscar_producto
+en cual cola caeria mi encargo,recomendar_cola
+alcanzan a sacar 100 folletos hoy,recomendar_cola
+quiero mandar a hacer 700 hojas,recomendar_cola
+si encargo ahorita cuando sale,recomendar_cola
+quiero mandar a imprimir,recomendar_cola
+me lo tienen para mañana temprano,recomendar_cola
+voy a hacer un encargo nuevo,recomendar_cola
+cuanto se tardarian 40 lonas,recomendar_cola
+como preparo mi archivo para imprimir,info_imprenta
+que es el sangrado,info_imprenta
+en que modo de color mando el diseño,info_imprenta
+tengo que dejar margen en mi diseño,info_imprenta
+que pasa con las tipografias de mi archivo,info_imprenta
+como consulto mi pedido,info_imprenta
+donde viene mi folio,info_imprenta
+que significa el estado registrado,info_imprenta
+hasta que hora atienden,info_imprenta
+puedo pagar por transferencia,info_imprenta
+donde queda la imprenta,info_imprenta
+cual es su telefono,info_imprenta
+cuanto cuesta el envio a domicilio,info_imprenta
+tienen estacionamiento,info_imprenta
+en cuantos dias puedo reportar un error,info_imprenta
+quien gano las votaciones,no_se
+como preparo unos tacos,no_se
+recomiendame un lugar para comer,no_se
+cuanto cuesta un telefono nuevo,no_se
+pon musica,no_se
+va a llover hoy,no_se
+ayudame con mi tarea de historia,no_se
+como bajo de peso,no_se
+donde puedo ver peliculas,no_se
+cuanto vale el dolar,no_se
+escribeme un poema,no_se
+como se arregla una llave que gotea,no_se
+que celular me compro,no_se
+quiero reservar un hotel,no_se
+como saco mi pasaporte,no_se
+me duele la cabeza que tomo,no_se
+cual es la mejor serie,no_se
+resuelve esta ecuacion,no_se
+venden comida,no_se
+venden zapatos,no_se
+como invierto en la bolsa,no_se
+quien canta esa cancion,no_se
+cuando es navidad,no_se
+dime un secreto,no_se

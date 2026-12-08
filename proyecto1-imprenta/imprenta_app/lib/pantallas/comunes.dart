@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 
 import '../api.dart';
@@ -25,7 +26,7 @@ class Contenido extends StatelessWidget {
   }
 }
 
-// Titulo de cada pantalla, con flecha para regresar si se puede
+// Titulo grande de cada pantalla, con flecha para regresar si se puede
 class Encabezado extends StatelessWidget {
   final String titulo;
   final List<Widget> acciones;
@@ -36,17 +37,21 @@ class Encabezado extends StatelessWidget {
   Widget build(BuildContext context) {
     final puedeRegresar = Navigator.of(context).canPop();
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
       child: Row(
         children: [
           if (puedeRegresar)
             IconButton(
               tooltip: 'Regresar',
               onPressed: () => Navigator.pop(context),
-              icon: const Icon(Icons.arrow_back),
+              style: IconButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: Colores.texto,
+              ),
+              icon: const Icon(Icons.arrow_back, size: 20),
             ),
-          const SizedBox(width: 4),
-          Expanded(child: Text(titulo, style: estiloTitulo())),
+          SizedBox(width: puedeRegresar ? 14 : 0),
+          Expanded(child: Text(titulo, style: estiloTitulo(28))),
           ...acciones,
         ],
       ),
@@ -84,8 +89,11 @@ class MensajeError extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(sinConexion ? Icons.cloud_off : Icons.search_off,
-                size: 40, color: Colores.textoSuave),
+            Icon(
+              sinConexion ? Icons.cloud_off : Icons.search_off,
+              size: 40,
+              color: Colores.textoSuave,
+            ),
             const SizedBox(height: 12),
             Text('$error', textAlign: TextAlign.center),
             if (reintentar != null) ...[
@@ -119,9 +127,7 @@ class MensajeVacio extends StatelessWidget {
 }
 
 void mostrarError(BuildContext context, Object error) {
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(content: Text('$error')),
-  );
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$error')));
 }
 
 class Dato extends StatelessWidget {
@@ -139,8 +145,10 @@ class Dato extends StatelessWidget {
         children: [
           SizedBox(
             width: 130,
-            child: Text(etiqueta,
-                style: const TextStyle(color: Colores.textoSuave)),
+            child: Text(
+              etiqueta,
+              style: const TextStyle(color: Colores.textoSuave),
+            ),
           ),
           Expanded(child: Text(valor)),
         ],
@@ -158,13 +166,33 @@ class ChipCola extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
-        color: Colores.gris,
-        borderRadius: BorderRadius.circular(4),
+        color: colorColaSuave(cola),
+        borderRadius: BorderRadius.circular(20),
       ),
-      child: Text(nombreCola(cola),
-          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(
+              color: colorCola(cola),
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            nombreCola(cola),
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: colorTextoCola(cola),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -180,14 +208,19 @@ class Bloque extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(titulo,
-                style:
-                    const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-            const SizedBox(height: 12),
+            Text(
+              titulo,
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: Colores.texto,
+              ),
+            ),
+            const SizedBox(height: 14),
             child,
           ],
         ),
@@ -209,7 +242,7 @@ class Logo extends StatelessWidget {
       children: [
         Image.asset('assets/logo/logo_256.png', width: tam, height: tam),
         const SizedBox(width: 10),
-        Text('PapePrint', style: estiloTitulo(tam * 0.62)),
+        Text('PapePrint', style: estiloMarca(tam * 0.62)),
       ],
     );
   }
@@ -238,4 +271,37 @@ class ImagenProducto extends StatelessWidget {
 String fechaCorta(DateTime f) {
   String dos(int n) => n.toString().padLeft(2, '0');
   return '${dos(f.day)}/${dos(f.month)}/${f.year} ${dos(f.hour)}:${dos(f.minute)}';
+}
+
+// Copia el folio al portapapeles con un toque
+class BotonCopiarFolio extends StatelessWidget {
+  final String folio;
+
+  const BotonCopiarFolio(this.folio, {super.key});
+
+  Future<void> _copiar(BuildContext context) async {
+    final avisos = ScaffoldMessenger.of(context);
+    var texto = 'Folio $folio copiado';
+    try {
+      await Clipboard.setData(ClipboardData(text: folio));
+    } on PlatformException {
+      texto = 'No se pudo copiar el folio';
+    }
+    avisos
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(texto), duration: const Duration(seconds: 2)),
+      );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: 'Copiar folio',
+      visualDensity: VisualDensity.compact,
+      color: Colores.primario,
+      onPressed: () => _copiar(context),
+      icon: const Icon(Icons.copy_rounded, size: 18),
+    );
+  }
 }
