@@ -33,6 +33,19 @@ Las reglas principales son:
 
 El resultado también muestra qué cola sugirió el modelo, si las reglas cambiaron la recomendación y por qué.
 
+### Caso en el que las reglas corrigen al modelo
+
+Trabajo: **300 copias de 2 páginas**, carta, bond de 90 g, a color, a una cara, sin acabado, para entregar en **2 horas** y con el taller al 50%.
+
+| Cola | Probabilidad del modelo | ¿Pasa las reglas? |
+|---|---|---|
+| Express | 57.8% | No: acepta hasta 500 impresiones y el trabajo tiene 600. |
+| Normal | 40.4% | Sí |
+| Programada | 1.8% | No: necesita al menos 24 horas. |
+| Gran formato | 0.0% | No: es solo para póster, lona o vinil. |
+
+El modelo sugiere **Express**, pero son 300 × 2 = **600 impresiones** y express acepta máximo 500. Las reglas la descartan y toman la siguiente del ranking, **Normal**, que sí alcanza a entregar a tiempo. La app marca el resultado como **Corregido por las reglas** y muestra el motivo. Se puede ver en las capturas de la recomendación y del detalle del pedido.
+
 ## Proyecto 2: asistente
 
 El asistente funciona desde un chat dentro de la misma aplicación. Puede buscar productos, consultar pedidos por folio, explicar por qué un pedido quedó en cierta cola y responder preguntas sobre la imprenta.
@@ -60,13 +73,74 @@ Se usaron algunos patrones para separar tareas y evitar repetir código. Los má
 
 Las reglas del taller están separadas del modelo para poder cambiar sus límites sin volver a entrenarlo. No es un patrón como los anteriores, sino una forma de mantener cada tarea en su propio lugar.
 
+### Qué va en el servidor y qué va en la app
+
+Los modelos entrenados (`modelo_colas.joblib` y `modelo_asistente.joblib`) **viven en el servidor de Django, no en Flutter**. La app solo envía los datos o el mensaje y muestra el JSON que recibe. Así se puede volver a entrenar un modelo sin instalar otra vez la app.
+
+| | Cliente (Flutter) | Servidor (Django) |
+|---|---|---|
+| **Recomendador** | Captura el trabajo y muestra la cola, la confianza, las reglas y el ranking. | Carga `modelo_colas.joblib`, aplica las reglas y guarda el pedido. |
+| **Asistente** | Muestra el chat y las sugerencias, y recuerda el último folio. | Carga `modelo_asistente.joblib`, identifica la intención y consulta los datos. |
+| **Red y errores** | Muestra «Escribiendo…», avisa si no hay conexión y permite reintentar. | Valida lo que llega y responde con un mensaje de error. |
+
+El recomendador **decide la cola** de un trabajo. El asistente solo **orienta y consulta**: si le preguntan en qué cola va un trabajo nuevo, manda al usuario a **Nuevo trabajo**.
+
 ## La aplicación
 
 La app está hecha con Flutter y se puede usar desde navegador o celular. Sus secciones principales son el catálogo, los pedidos, el formulario para registrar trabajos y el chat.
 
-![Panel de PapePrint](capturas/01_panel.png)
+## Capturas
 
-![Chat de PapePrint](capturas/14_chat_folio.png)
+### Panel
+![Panel](capturas/01_panel.png)
+
+### Búsqueda en el catálogo
+![Búsqueda en el catálogo](capturas/02_catalogo.png)
+
+### Detalle de un producto
+![Detalle de un producto](capturas/03_detalle_product.png)
+
+### Formulario de nuevo trabajo
+![Formulario de nuevo trabajo](capturas/04_formulario.png)
+
+### Recomendación corregida por las reglas
+![Recomendación corregida por las reglas](capturas/05_recomendacion.png)
+
+### Pedido registrado con folio
+![Pedido registrado con folio](capturas/06_folio.png)
+
+### Búsqueda de pedidos
+![Búsqueda de pedidos](capturas/07_busqueda_pedidos.png)
+
+### Detalle del pedido
+![Detalle del pedido](capturas/08_detalle_pedido.png)
+
+### Consulta por folio en JSON
+![Consulta por folio en JSON](capturas/09_json_folio.png)
+
+### Pedido en el administrador de Django
+![Pedido en el administrador de Django](capturas/10_admin_pedido.png)
+
+### Error de conexión
+![Error de conexión](capturas/11_error_red.png)
+
+### Vista en celular
+![Vista en celular](capturas/12_movil.png)
+
+### Chat: saludo
+![Chat: saludo](capturas/13_chat_saludo.png)
+
+### Chat: consulta con folio
+![Chat: consulta con folio](capturas/14_chat_folio.png)
+
+### Chat: preguntas de la imprenta
+![Chat: preguntas de la imprenta](capturas/15_chat_dominio.png)
+
+### Chat: envío al recomendador
+![Chat: envío al recomendador](capturas/16_chat_recomendador.png)
+
+### Chat: pregunta fuera de dominio
+![Chat: pregunta fuera de dominio](capturas/17_chat_fuera_dominio.png)
 
 ## Tecnologías
 
